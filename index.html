@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mmz.pdf — Lector y editor de PDF sin conexión para Windows</title>
+  <meta name="description" content="Lee, edita, une, divide, imprime y convierte tus archivos PDF en tu propio computador. Sin cuentas, sin nube y sin telemetría." />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #1b1f2a;
+      --muted: #5a6275;
+      --border: #e3e7f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --badge: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1219;
+        --surface: #171c26;
+        --text: #f1f4f9;
+        --muted: #9aa4b8;
+        --border: #262e3d;
+        --primary: #6366f1;
+        --primary-hover: #818cf8;
+        --accent-soft: #1e2438;
+        --badge: #ef4444;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .4px;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, .25);
+    }
+    .brand-name { font-size: 1.15rem; font-weight: 700; }
+    nav { display: flex; gap: 20px; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--primary); }
+    .hero {
+      padding: 52px 0 40px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px; border-radius: 10px;
+      font-weight: 600; text-decoration: none; font-size: 0.96rem;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      transition: background .15s, border-color .15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .privacy-box {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .privacy-box h2 { margin: 0 0 6px; font-size: 1.1rem; }
+    .privacy-box p { margin: 0; color: var(--muted); font-size: 0.94rem; max-width: 620px; }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--primary); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-icon">PDF</span>
+        <span class="brand-name">mmz.pdf</span>
+      </a>
+      <nav>
+        <a href="#funciones">Funciones</a>
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="mailto:mmz.pdf@gmail.com">Contacto</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Windows 10 y 11 (64 bits) · 100 % sin conexión</span>
+      <h1>Tus archivos PDF, en un solo lugar y siempre en tu equipo.</h1>
+      <p class="lead">
+        <strong>mmz.pdf</strong> reúne lectura, edición, organización, impresión con vista previa y conversión de PDF
+        en una aplicación rápida para Windows. Sin cuentas, sin suscripciones y sin subir tus documentos a la nube.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="privacidad.html">Ver política de privacidad</a>
+        <a class="btn" href="mailto:mmz.pdf@gmail.com">Soporte: mmz.pdf@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="funciones" class="grid">
+      <article class="card">
+        <h2>Leer y escuchar</h2>
+        <p>Miniaturas, zoom, búsqueda, modo lectura a pantalla completa, tema claro u oscuro y lectura en voz alta con las voces de Windows.</p>
+      </article>
+      <article class="card">
+        <h2>Editar PDF</h2>
+        <p>Modifica texto e imágenes, añade recuadros, figuras, vínculos, encabezados, marcas de agua, recorte de páginas y tampón de clonar.</p>
+      </article>
+      <article class="card">
+        <h2>Organizar e imprimir</h2>
+        <p>Une varios PDF en el orden que prefieras, divide por rangos o cantidad de páginas, elimina hojas e imprime con vista previa real.</p>
+      </article>
+      <article class="card">
+        <h2>Convertir</h2>
+        <p>Exporta a Word (.docx), PowerPoint (.pptx) o imágenes PNG sin conexión. Usa Microsoft Word si está instalado o su conversor integrado.</p>
+      </article>
+    </section>
+
+    <section class="privacy-box">
+      <div>
+        <h2>Privacidad ante todo</h2>
+        <p>
+          mmz.pdf no recopila, transmite ni vende datos personales. Todos tus archivos se procesan exclusivamente en tu computador.
+        </p>
+      </div>
+      <a class="btn" href="privacidad.html">Leer política completa →</a>
+    </section>
+
+    <footer>
+      <span>© 2026 noatech — mmz.pdf</span>
+      <span>
+        <a href="privacidad.html">Política de privacidad</a> ·
+        <a href="mailto:mmz.pdf@gmail.com">mmz.pdf@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
